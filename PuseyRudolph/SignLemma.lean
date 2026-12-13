@@ -66,6 +66,8 @@ theorem sign_lemma (hd : OrthogonalZeroProperty d)
       (∀ k, z k ⬝ᵥ B *ᵥ z k = (A * B).trace) ∧
       (∀ k j, ((Uᵀ *ᵥ z k) j) ^ 2 = (Uᵀ * A * U) j j) := by
   classical
+  -- The symmetry of `B` is not needed: `tr(AB)` only uses the symmetry of `A`.
+  have _ := hB
   -- The orthogonal-group zero theorem applied to `F(U) = Π_U(A_U + B_U) - A_U`.
   obtain ⟨U, hU, hFU⟩ := hd (Fmap A B) (continuous_Fmap A B).continuousOn
     (fun U _ => ⟨Fmap_isSymm hA B U, Fmap_apply_self hA B U⟩)
@@ -93,8 +95,8 @@ theorem sign_lemma (hd : OrthogonalZeroProperty d)
   -- Carathéodory: at most `1 + (d choose 2)` generators are needed.
   obtain ⟨m, w, τ, hm, hw, hw1, hτ, hwsum⟩ := caratheodory_reduce (gen A U) (dg A U)
     (fun t i j => gen_apply_comm A U t i j) (fun t i => gen_apply_self hA U t i) c hc
-  have hUU : U * Uᵀ = 1 := mem_orthogonalGroup_iff.mp hU
-  have hUU' : Uᵀ * U = 1 := mem_orthogonalGroup_iff'.mp hU
+  have hUU : U * Uᵀ = 1 := (mem_orthogonalGroup_iff (Fin d) ℝ).mp hU
+  have hUU' : Uᵀ * U = 1 := (mem_orthogonalGroup_iff' (Fin d) ℝ).mp hU
   refine ⟨U, m, w, fun k => U *ᵥ sv A U (τ k), hU, ?_, hw, hw1, ?_, ?_, ?_⟩
   · unfold boundLeft
     exact hm
