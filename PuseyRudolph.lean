@@ -5,4 +5,7 @@ import PuseyRudolph.SecondEnsemble
 import PuseyRudolph.Singular
 import PuseyRudolph.Counterexample
 import PuseyRudolph.Operational
+import PuseyRudolph.Operational.TraceDistance
+import PuseyRudolph.Topology.Model
 import PuseyRudolph.Main
+import PuseyRudolph.Consequence
