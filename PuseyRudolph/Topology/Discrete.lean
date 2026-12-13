@@ -6,6 +6,20 @@ group acts freely on the zero set and the zero set avoids the boundary of the cu
 import PuseyRudolph.Topology.JOne
 import PuseyRudolph.Topology.Counting
 import PuseyRudolph.Topology.Perturb
+import PuseyRudolph.Topology.Discrete.Count
+import PuseyRudolph.Topology.Discrete.Construct
+
+/-!
+The proof follows the elementary combinatorial argument replacing "Sard + compact 1-manifolds":
+* `Discrete/Basic.lean`: compactness margins, convex hulls under affine isomorphisms;
+* `Discrete/Setup.lean`: bundled hypotheses (`Discrete.Data`), the action on lattice points;
+* `Discrete/Lattice.lean`: margins and mesh (`Discrete.Params`), cells in the box, the active
+  set, and the full configuration (`Discrete.Config`);
+* `Discrete/Construct.lean`: existence of `Params` (compactness) and of `Config` (the spatial
+  cell of the model zero, stability margins, generic equivariant perturbation);
+* `Discrete/Count.lean`: verification of the hypotheses of the equivariant parity count and
+  identification of the boundary zero facets with one free orbit, giving `2 |G| ∣ |G|`.
+-/
 
 namespace PuseyRudolph
 
@@ -40,6 +54,15 @@ theorem discrete_degree_contradiction
     (hzero : ∀ u : κ₀ → ℝ, (∀ i, |u i| ≤ R) → H u 0 = 0 → ∃ g : G, u = g • ustar)
     (hgen : ∀ a : ℕ, JOne.Generic (fun i => (2 : ℝ) ^ a * ustar i))
     (hstar : ∀ i, |ustar i| < R) : False := by
-  sorry
+  choose perm sgn hsp' using hsp
+  let _ : MulAction G (Option κ₀ → ℤ) := Discrete.xAction perm sgn hsp'
+  let D : Discrete.Data κ₀ G V :=
+    { hV := hV, ρ := ρ, perm := perm, sgn := sgn, hsp := hsp', hX := fun _ _ => rfl, R := R,
+      H := H, hcont := hcont, hequiv := hequiv, htop := htop, hbdry := hbdry, hfree := hfree,
+      ustar := ustar, L := L, r₀ := r₀, hr₀ := hr₀, hmodel := hmodel, hzero := hzero,
+      hgen := hgen, hstar := hstar }
+  obtain ⟨P⟩ := D.exists_params
+  obtain ⟨C⟩ := P.exists_config
+  exact C.false
 
 end PuseyRudolph
