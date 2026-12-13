@@ -1,5 +1,5 @@
 /-
-Assembly of the main theorem of `pusey-rudolph-proof.tex`:
+Assembly of the main theorem of `pusey-rudolph-proof.tex` (proof due to 6.3 Astra):
 "Unbiased decompositions in every dimension".
 -/
 import PuseyRudolph.SignLemma
