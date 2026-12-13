@@ -7,6 +7,10 @@ This repository contains
   decompositions, `|ψ_i^* φ_j|^2 = tr(ρσ)` for all `i, j`, together with a counterexample to
   the stronger "simultaneously minimal" conjecture. **The proof in the tex file is due to
   6.3 Astra.**
+* [`pusey-rudolph-proof-discrete.tex`](pusey-rudolph-proof-discrete.tex) — the same paper with
+  the proof of the orthogonal-group zero theorem (page 4) replaced by the elementary
+  piecewise-linear argument that the Lean formalisation uses (pages 4–7 of that file). The
+  replacement pages were written from the Lean proof; the rest is unchanged.
 * [`PuseyRudolph/`](PuseyRudolph) — a complete Lean 4 / Mathlib formalisation of that proof
   (about 8000 lines, no `sorry`, no extra axioms).
 
