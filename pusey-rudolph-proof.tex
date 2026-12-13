@@ -1,0 +1,242 @@
+% Proof by 6.3 Astra.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=28mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor}
+\usepackage{fancyhdr}
+\usepackage[bookmarks=true,colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Unbiased decompositions in every dimension}]{hyperref}
+\definecolor{accent}{HTML}{00665E}
+\definecolor{ink}{HTML}{142B40}
+\definecolor{muted}{HTML}{456071}
+\definecolor{rulecolor}{HTML}{B9CDCD}
+\setlength{\headheight}{23pt}
+\addtolength{\topmargin}{-8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.09}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\color{accent}\large\bfseries #1}\par\nobreak}
+\newcommand{\pagetitle}[2]{\phantomsection\label{pg:#1}\pdfbookmark[1]{#2}{#1}{\fontsize{20}{24}\selectfont\color{ink}\bfseries #2\par}\nobreak\vspace{1pt}}
+\newcommand{\pa}[1]{\textbf{\color{ink}#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E\,}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\done}{\hfill$\square$}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\bfseries\color{accent}QUANTUM INFORMATION}
+\fancyhead[R]{\sffamily\small\color{muted}The Pusey--Rudolph conjectures}
+\fancyfoot[L]{\sffamily\small\color{muted}Unbiased decompositions}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .5pt\hfill}}
+\begin{document}
+\pagetitle{main}{Unbiased decompositions in every dimension}
+
+\pa{Theorem.} Let $\rho,\sigma$ be density operators on a complex Hilbert space of finite dimension $d$, and let $t=\tr(\rho\sigma)$. There exist finite pure-state ensembles
+\[
+ \rho=\sum_i p_i\psi_i\psi_i^*,\qquad
+ \sigma=\sum_j q_j\phi_j\phi_j^*,\qquad
+ \boxed{\ |\psi_i^*\phi_j|^2=t\quad\text{for every }i,j.\ } \tag{1}
+\]
+All vectors are unit vectors, and the weights in each ensemble are positive and sum to one. For $d\geq2$ one may use at most $1+\binom d2$ terms for $\rho$ and $2d-2$ for $\sigma$. The roles are interchangeable.
+
+This proves the conjecture of Pusey and Rudolph [1] that an \emph{unbiased} pair of decompositions always exists. Their stronger conjecture, requiring exactly $\rank\rho$ and $\rank\sigma$ terms, is false. Page~\pageref{pg:minimal} gives two commuting rank-three states for which seven terms in total are necessary and sufficient.
+
+\pa{Consequence.} The maximum average trace distance and the optimal equal-prior success probability with independently sampled preparation labels are
+\[
+ \max\Delta=\sqrt{1-\tr(\rho\sigma)},\qquad
+ P_{\mathrm{opt}}=\frac{1+\sqrt{1-\tr(\rho\sigma)}}{2}.
+\]
+
+\heading{What the construction needs to achieve}
+Assume for now that both states are positive definite. Put $A=\sigma^{1/2}\rho\,\sigma^{1/2}$ and work in an orthonormal eigenbasis of $A$. In this basis set $B=\re(\sigma^{-1})$, taking the real part entrywise.
+Then $A$ is real diagonal and $B$ is real symmetric. In particular,
+\[
+ \tr(AB)=\tr(A\sigma^{-1})=\tr\rho=1.
+\]
+
+Suppose a finite random vector $z\in\R^d$ and a real orthonormal basis $u_1,\ldots,u_d$ satisfy
+\[
+ \E zz^T=A,\qquad z^TBz=1,\qquad
+ (u_j^Tz)^2=u_j^TAu_j\quad\text{for every outcome and every }j. \tag{2}
+\]
+The lemma on page~\pageref{pg:signs} supplies these objects. Define
+\[
+ \psi=\sigma^{-1/2}z,\qquad w_j=\sigma^{1/2}u_j,\qquad
+ a_j=u_j^TAu_j.
+\]
+Then $\|\psi\|^2=z^TBz=1$, because the imaginary part of the Hermitian matrix $\sigma^{-1}$ is skew-symmetric and $z$ is real. Moreover,
+\[
+ \E\psi\psi^*=\sigma^{-1/2}A\sigma^{-1/2}=\rho,\qquad
+ \sum_j w_j w_j^*=\sigma,\qquad \psi^*w_j=u_j^Tz\in\{-\sqrt{a_j},\sqrt{a_j}\}.
+ \tag{3}
+\]
+Thus the overlaps with each unnormalised column $w_j$ are real and have a fixed magnitude across the entire first ensemble.
+
+\heading{Why real overlaps help}
+For $\alpha,\beta$ real, the overlap of $\psi$ with $\alpha w_j+\ii\beta w_k$ is a sum of one real and one purely imaginary term. The squared magnitude is therefore $\alpha^2a_j+\beta^2a_k$, independent of $\psi$. Page~\pageref{pg:second} uses this freedom to obtain (1) and then treats singular states. Page~\pageref{pg:topology} proves the topological lemma used on page~\pageref{pg:signs}.
+
+\newpage
+\pagetitle{signs}{Choosing the basis and the signs together}
+\pa{Lemma.} For any real positive definite symmetric $A$ and real symmetric $B$, there is a real orthonormal basis $u_j$ and a random $z\in\R^d$ with at most $1+\binom d2$ outcomes such that
+\[
+ \E zz^T=A,\qquad z^TBz=\tr(AB),\qquad
+ (u_j^Tz)^2=u_j^TAu_j\quad\text{pointwise}.
+ \tag{4}
+\]
+\pa{Proof.} For $U\in O(d)$ put $A_U=U^TAU$, $B_U=U^TBU$ and
+\[
+ D_U=\Diag\!\left(\sqrt{(A_U)_{11}},\ldots,\sqrt{(A_U)_{dd}}\right),
+ \qquad
+ \mathcal C_U=\conv\{D_Uss^TD_U:s\in\{-1,1\}^d\}.
+\]
+Every vector $z=UD_U s$ has the required squared coordinates in the basis $U$. The remaining task is to choose the signs and their probabilities to give the right second moment and the same value of the quadratic form on every outcome.
+
+The set $\mathcal C_U$ contains exactly the second moments of $D_Us$ for probability distributions on signs. Every element has the same diagonal as $A_U$.
+
+Let $\Pi_U$ denote nearest-point projection onto $\mathcal C_U$ in Frobenius norm. Consider the map
+\[
+ F(U)=\Pi_U(A_U+B_U)-A_U . \tag{5}
+\]
+Its values are real symmetric matrices with zero diagonal. The projection is unique by strict convexity of squared distance. The projected point varies continuously here because the finitely many generating points vary continuously. More explicitly, along any convergent sequence of bases one may extract a convergent subsequence of the coefficients of the projected points in the probability simplex. The limit minimises distance at the limiting basis by comparison with every fixed coefficient vector. Uniqueness gives continuity.
+
+Every signed permutation matrix $P$ satisfies $D_{UP}=P^T D_U P$ and $\mathcal C_{UP}=P^T\mathcal C_U P$ since $P$ permutes the sign vectors. Conjugation by $P$ is an isometry, so
+\[
+ F(UP)=P^TF(U)P .
+\]
+The orthogonal-group zero theorem on page~\pageref{pg:topology} gives some $U$ with $F(U)=0$.
+
+\heading{Why the shift by $B_U$ enforces the norm}
+Fix this basis. Then $A_U$ is in $\mathcal C_U$ and is the closest point to $A_U+B_U$. For every $X\in\mathcal C_U$, differentiate the squared distance along $A_U+h(X-A_U)$ at $h=0$ from the right. This gives
+\[
+ \tr\!\big(B_U(X-A_U)\big)\leq0. \tag{6}
+\]
+Write $A_U$ as a convex combination of generators $X_s=D_Uss^TD_U$. At most $1+\binom d2$ are needed by Carath\'eodory's theorem, since the diagonal is fixed. For each generator of positive weight (6) is an equality, because the weighted average of its left side is zero.
+
+With those probabilities set $z=UD_Us$ and let $u_j$ be the columns of $U$. Then $\E zz^T=UA_UU^T=A$ and $z^TBz=\tr(B_U X_s)=\tr(AB)$ for every selected sign vector. The coordinate squares are fixed by $D_U$, proving (4). \done
+
+\newpage
+\linespread{1.055}\selectfont
+\pagetitle{second}{Completing the second ensemble}
+Return to (3). We seek columns $b$ with $|\psi^*b|^2=t\|b\|^2$ for every $\psi$. Define
+\[
+ g(w)=w^*(\rho-tI)w,\qquad
+ h_j=g(w_j)=a_j-t\|w_j\|^2.
+\]
+Thus $\sum_j h_j=\tr(\rho\sigma)-t\tr\sigma=0$. In fact, $g(w_j)=|\psi^*w_j|^2-t\|w_j\|^2$ for \emph{every} $\psi$ from (3).
+
+\heading{Split the columns into balanced pairs}
+Keep each column with $h_j=0$. Start each other index with remaining weight $r_j=1$. Match indices with $h_j>0$ and $h_k<0$ and positive remaining weights. Take
+\[
+ c=\min(r_j h_j,-r_k h_k),\quad \alpha=c/h_j,\quad \beta=-c/h_k.
+\]
+The two pieces satisfy
+\[
+ v=\sqrt{\alpha}\,w_j,\qquad w=\sqrt{\beta}\,w_k,\qquad g(v)+g(w)=0.
+\]
+Subtract $\alpha,\beta$ from $r_j,r_k$ and repeat. Since $\sum_j r_j h_j=0$ throughout, we can continue until all these weights are used. Each step exhausts at least one index and the last exhausts two. Thus if $m>0$ of the $h_j$ are nonzero, there are at most $m-1$ pairs.
+
+\heading{Rotate each pair}
+For $\theta\in[0,\pi/2]$ put
+\[
+ b_1=\cos\theta\,v+\ii\sin\theta\,w,\qquad
+ b_2=-\sin\theta\,v+\ii\cos\theta\,w.
+\]
+Since $\sigma^{1/2}$ is invertible, the $w_j$ form a basis. The pieces $v,w$ are positive multiples of distinct basis vectors, hence linearly independent. Both $b_1$ and $b_2$ are therefore nonzero for every $\theta$.
+
+We have $b_1b_1^*+b_2b_2^*=vv^*+ww^*$, so $g(b_1)+g(b_2)=0$. As $\theta$ runs from $0$ to $\pi/2$, $g(b_1)$ goes from $g(v)>0$ to $g(w)<0$. By continuity some $\theta$ gives $g(b_1)=g(b_2)=0$. Since $\psi^*v,\psi^*w$ are real with fixed squares, $|\psi^*b_\ell|^2$ is independent of $\psi$. Averaging gives
+\[
+ |\psi^*b_\ell|^2=b_\ell^*\rho b_\ell=t\|b_\ell\|^2,\qquad \ell=1,2.
+\]
+The retained columns already satisfy this identity. Together all the columns give $\sum_b bb^*=\sigma$. Take $\phi_b=b/\|b\|$ with probability $q_b=\|b\|^2$. The weights sum to one and (1) holds. For $m>0$ there are at most $d-m+2(m-1)\leq 2d-2$ columns. For $m=0$ the original $d$ suffice.
+
+\heading{Singular states and the operational bound}
+For $d=1$ the result is immediate. Otherwise replace $\rho,\sigma$ by $(1-\delta)\rho+\delta I/d$ and $(1-\delta)\sigma+\delta I/d$ as $\delta\downarrow0$. Pad both ensembles to the stated bounds with zero weights and unit vectors. By compactness of the probability simplices and unit spheres, take a common convergent subsequence. Each pair of positive limiting weights is eventually positive, so (1) holds after we drop the zero weights. \done
+
+For pure ensembles the trace distance is $\sqrt{1-|\psi^*\phi|^2}$ and the independent average of $|\psi^*\phi|^2$ is $t$. Jensen's inequality gives $\Delta\leq\sqrt{1-t}$, with equality by (1). Refining mixed components into pure ones cannot lower the average by convexity of trace distance. The success probability follows from the discrimination formula in [1].
+
+\newpage
+\pagetitle{topology}{The orthogonal-group zero theorem}
+Let $W$ be the group of signed permutation matrices and $E$ the space of real symmetric $d\times d$ matrices with zero diagonal.
+
+\pa{Lemma.} Every continuous $F:O(d)\to E$ satisfying $F(UP)=P^TF(U)P$ for all $P\in W$ has a zero.
+
+This is Musin's Theorem~1.1 [3, p.~1] with $k=d$ and $B_d=W$. Taking $P=Q^T$ gives the left actions $U\mapsto UQ^T$ and $M\mapsto QMQ^T$. The entries $M_{ij}$ for $i<j$ identify $E$ with Musin's $W_2^+$. Permutations relabel the pairs, and a sign change at $\ell$ negates exactly the entries indexed by pairs containing $\ell$.
+
+We use Musin's model map [3, \S2.1] and adapt the mod-2 count of zero orbits in the Euler class computation of Blagojevi\'c and Karasev [2, \S4.7, proof of Theorem~2.12].
+
+\pa{Proof.} For $d=1$ the target is zero. Otherwise $\dim O(d)=\dim E=\binom d2$. Suppose $F$ never vanishes. By compactness $\min_U\|F(U)\|>0$. Approximate $F$ uniformly by an $E$-valued polynomial $G$ in the entries of $U$ (Stone--Weierstrass). The average
+\[
+ F_1(U)=\frac{1}{|W|}\sum_{P\in W}P G(UP)P^T
+\]
+is smooth and equivariant. Since conjugation by $P$ is isometric, $\|F_1-F\|_\infty\leq\|G-F\|_\infty$. Thus a sufficiently close approximation makes $F_1$ nowhere zero.
+
+Let $\off$ erase the diagonal and set $F_0(U)=\off(U^T\Lambda U)$, where $\Lambda=\Diag(1,2,\ldots,d)$. Its zeros are the signed eigenbases of $\Lambda$, a single $W$-orbit. At $U=I$ the derivative in a skew-symmetric direction $X$ is $\Lambda X-X\Lambda$, with $(i,j)$ entry $(i-j)X_{ij}$. Thus the derivative is an isomorphism onto $E$, also at the other zeros by symmetry.
+
+\heading{Regularity in the interior}
+For a real symmetric parameter $C$ use the equivariant homotopy
+\[
+ H_C(U,s)=(1-s)F_0(U)+s F_1(U)+s(1-s)\off(U^T C U),\qquad 0\leq s\leq1 .
+\]
+For $0<s<1$ the derivative in $C$ is onto $E$, so the joint zero set in $(U,s,C)$ is a smooth manifold there. By Sard's theorem choose a regular value $C$ of its projection onto the parameter space. Then at every interior zero the derivative in $(U,s)$ is onto $E$. Indeed, every parameter direction lifts to a tangent vector of the joint zero set, so the $(U,s)$ derivative can cancel every value of the parameter derivative.
+
+\heading{The boundary and the parity count}
+At each zero $(U,0)$ the partial derivative
+\[
+ D_U H_C(U,0)=D F_0(U):T_U O(d)\longrightarrow E
+\]
+is invertible. By the implicit function theorem the zero set is locally a graph $(U(s),s)$ for small $s\geq0$. Its tangent vector $(U'(0),1)$ is transverse to the boundary $s=0$.
+
+At $s=1$ we have $H_C(U,1)=F_1(U)$. Since $\|F_1\|$ has a positive minimum on the compact group $O(d)$, uniform continuity gives some $\eta>0$ for which $H_C$ has no zeros on $O(d)\times[1-\eta,1]$.
+
+Thus $H_C^{-1}(0)$ is a compact one-dimensional manifold with boundary $F_0^{-1}(0)\times\{0\}$. The finite group $W$ acts freely on this zero set by $(U,s)\mapsto(UP,s)$. The quotient is a compact one-dimensional manifold with exactly one boundary point, since $F_0^{-1}(0)$ is a single orbit. This is impossible because each component is a circle or a closed interval. \done
+
+\newpage
+\pagetitle{minimal}{A counterexample to simultaneous minimality}
+\pa{Proposition.} Two commuting rank-three states can require seven terms in total in an unbiased pair of decompositions. In $\C^4$, let $e_1,\ldots,e_4$ be the standard basis and let $P$ project onto $\operatorname{span}\{e_1,e_2\}$. Take
+\[
+ \rho=\tfrac13(P+e_3e_3^*),\qquad
+ \sigma=\tfrac13(P+e_4e_4^*),\qquad t=\tr(\rho\sigma)=\tfrac29.
+\]
+\heading{Why three terms on each side are impossible}
+Every vector of positive weight lies in the support of its state. Indeed, for $x\in\ker\rho$ we have $0=x^*\rho x=\sum_i p_i|x^*\psi_i|^2$, and likewise for $\sigma$. Averaging (1) over the opposite ensemble gives $\psi_i^*\sigma\psi_i=\phi_j^*\rho\phi_j=2/9$. Thus $\|P\psi_i\|^2=\|P\phi_j\|^2=2/3$. Only the shared plane contributes to the cross overlaps, so the unit vectors
+\[
+ u_i=\sqrt{3/2}\,P\psi_i,\qquad v_j=\sqrt{3/2}\,P\phi_j
+ \quad\text{satisfy}\quad |u_i^*v_j|^2=\tfrac12 .
+\]
+
+Suppose each ensemble has three terms. In support coordinates the square matrix with columns $\sqrt{3p_i}\,\psi_i$ has product with its adjoint equal to $I_3$. It is unitary, so the $\psi_i$ form an orthonormal basis with weights $1/3$. The same argument applies to the $\phi_j$.
+
+Each $\psi_i$ has an $e_3$ component of modulus $1/\sqrt3$. For $i\ne k$ orthogonality gives $|\psi_i^*P\psi_k|=|\psi_i^*e_3e_3^*\psi_k|=1/3$, hence $|u_i^*u_k|^2=1/4$. The same argument with $e_4$ gives $|v_j^*v_\ell|^2=1/4$ for $j\ne\ell$.
+
+On the shared plane put $T(x)=xx^*-I_2/2$ for unit $x$. These matrices lie in the three-dimensional real space of traceless Hermitian $2\times2$ matrices, with inner product
+\[
+ \langle T(x),T(y)\rangle=\tr(T(x)T(y))=|x^*y|^2-\tfrac12 .
+\]
+Thus the $T(u_i)$ are orthogonal to all the $T(v_j)$. Within each family the Gram matrix has diagonal $1/2$ and off-diagonal entries $-1/4$. It equals $(3I_3-\mathbf{1}\mathbf{1}^T)/4$ for $\mathbf{1}=(1,1,1)^T$ and has rank two. This would give two orthogonal planes in a three-dimensional real space, a contradiction.
+
+\heading{Three terms and four terms suffice}
+Let $\omega=\exp(2\pi\ii/3)$. Use weights $1/3$ on the left and $1/4$ on the right, with
+\[
+ \psi_j=\frac{e_1+\omega^j e_2+\omega^{2j}e_3}{\sqrt3},\qquad
+ \phi_{k,\pm}=\sqrt{2/3}\,e_k\pm\frac{e_4}{\sqrt3}
+\]
+for $j=0,1,2$ and $k=1,2$. The Fourier basis averages to $\rho$. Averaging the two signs cancels the cross terms, and averaging over $k$ then gives $\sigma$. Every squared overlap is $(1/3)(2/3)=2/9$. Each side needs at least three terms by rank. The minimum total is therefore seven. \done
+
+\vfill
+{\small\raggedright
+\pa{References}\par
+[1] M. F. Pusey and T. Rudolph, \emph{Quantum lost property: A possible operational meaning for the Hilbert-Schmidt product}, Phys. Rev. A \textbf{86}, 044301 (2012). \href{https://doi.org/10.1103/PhysRevA.86.044301}{doi:10.1103/PhysRevA.86.044301}.\par
+[2] P. V. M. Blagojevi\'c and R. Karasev, \emph{Extensions of theorems of Rattray and Makeev}, Topol. Methods Nonlinear Anal. \textbf{40} (2012), 189--213. \href{https://www.tmna.ncu.pl/static/published/2012/v40n1-09.pdf\#page=18}{\S4.7, proof of Theorem~2.12}.\par
+[3] O. R. Musin, \emph{Borsuk-Ulam type theorem for the orthogonal group\\and orthogonal four-partitions}, \href{https://arxiv.org/abs/2609.09688v3}{arXiv:2609.09688v3} (2026). \href{https://arxiv.org/pdf/2609.09688v3\#page=1}{Theorem~1.1, p.~1}. \href{https://arxiv.org/pdf/2609.09688v3\#page=2}{Proof in \S2.1, pp.~2--3}.}
+\end{document}
