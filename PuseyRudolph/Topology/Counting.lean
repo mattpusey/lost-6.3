@@ -295,5 +295,3 @@ theorem two_mul_card_dvd_card_boundary_zero_facets
     · rintro ⟨⟨⟨c, hc, hτc⟩, hτ, h⟩, h1⟩; exact ⟨⟨c, hc, hτc, hτ⟩, h1, h⟩
 
 end PuseyRudolph
-
-#print axioms PuseyRudolph.two_mul_card_dvd_card_boundary_zero_facets
