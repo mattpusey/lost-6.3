@@ -9,3 +9,7 @@ import PuseyRudolph.Operational.TraceDistance
 import PuseyRudolph.Topology.Model
 import PuseyRudolph.Main
 import PuseyRudolph.Consequence
+import PuseyRudolph.FewStates.Splitting
+import PuseyRudolph.FewStates.Families
+import PuseyRudolph.FewStates.Small
+import PuseyRudolph.FewStates.Optimal

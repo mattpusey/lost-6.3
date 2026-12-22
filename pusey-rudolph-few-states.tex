@@ -1,0 +1,179 @@
+% Companion to pusey-rudolph-proof.tex: the same theorem with (many) fewer states.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Unbiased decompositions with few states}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\step}[1]{\medskip\textbf{#1}\ }
+\title{Unbiased decompositions with few states}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-14mm}
+
+Let $\rho,\sigma$ be density operators on $\C^d$ and $t=\tr(\rho\sigma)$. An \emph{unbiased pair} is a pair of finite pure-state ensembles for $\rho$ and $\sigma$, with members $\psi_i$ and $\phi_j$, such that $|\psi_i^*\phi_j|^2=t$ for all $i,j$. The companion paper \texttt{pusey-rudolph-proof.tex} (cited as [P]) shows that one always exists, with at most $1+\binom d2$ and $2d-2$ members. Here we ask how few members suffice. An ensemble for $\rho$ has at least $\rank\rho$ members, so $\rank\rho+\rank\sigma$ in total is the best one can hope for.
+
+\begin{theorem}\label{thm:main}
+Let $r=\rank\rho\le s=\rank\sigma$. There is an unbiased pair in which the numbers of members are at most
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & for $\rho$ & for $\sigma$\\
+\midrule
+$r\le 2$ & $r$ & $s$\\
+$r=3$, $s$ even & $3$ & $s$\\
+$r=3$, $s$ odd & $3$ & $s+1$\\
+$r\ge4$, $s=r$ & $2r-2$ & $1+\binom r2$\\
+$r\ge4$, $s>r$ & $2r-2$ & $s+(r-1)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{theorem}\label{thm:opt}
+For every odd $d\ge3$ there is a full-rank $\rho$ on $\C^d$ such that every unbiased pair for $\rho$ and $\sigma=\rho$ has at least $2d+1$ members in total. For $d=3$ one may take $\rho=\tfrac19\diag(4,4,1)$.
+\end{theorem}
+
+The first two rows of Theorem~\ref{thm:main} are therefore optimal for \emph{every} pair of states. For two states of rank three the total is seven, and by Theorem~\ref{thm:opt} seven cannot be improved, even for full-rank states. (The example in [P] showing that seven terms can be necessary has rank three in $\C^4$.) In particular $d+d$ members do not suffice in general. The bounds depend only on the ranks, not on $d$. For $r\le3$ the proof is elementary: it does not use the topological theorem on which [P] rests.
+
+\section{The splitting lemma}
+
+It is convenient to absorb the weights. It is enough to find finite families of vectors with
+\begin{equation}\label{eq:unb}
+\rho=\sum_i x_ix_i^*,\qquad \sigma=\sum_j y_jy_j^*,\qquad |x_i^*y_j|^2=t\,\|x_i\|^2\|y_j\|^2\quad\text{for all }i,j.
+\end{equation}
+Dropping zero vectors and normalising the others gives an unbiased pair with weights $\|x_i\|^2$ and $\|y_j\|^2$.
+
+\begin{lemma}\label{lem:split}
+Let $v_1,\dots,v_n\in\C^d$ and let $Y_1,Y_2$ be Hermitian. Put $Y=Y_1+\ii Y_2$. There is a unitary $n\times n$ matrix $W$ such that the vectors $v'_j=\sum_iW_{ij}v_i$ satisfy
+\[
+ v_j'^*Yv'_j=\tfrac1n\sum_iv_i^*Yv_i\quad\text{for every }j,
+ \qquad \sum_jv'_jv_j'^*=\sum_iv_iv_i^*.
+\]
+In particular, if\/ $\Omega\ge0$ has rank $k$ and $\tr(\Omega Y_1)=\tr(\Omega Y_2)=0$, then $\Omega=\sum_{j=1}^kv_jv_j^*$ with all $v_j\neq0$ and $v_j^*Y_1v_j=v_j^*Y_2v_j=0$.
+\end{lemma}
+\begin{proof}
+The second identity holds for every unitary $W$. Let $M=(v_i^*Yv_j)_{ij}$. We need an orthonormal basis of $\C^n$ in which the diagonal of $M$ is constant, and we may subtract $\tr(M)/n$ and assume $\tr M=0$. The numerical range $\{w^*Mw:\|w\|=1\}$ is convex (Toeplitz--Hausdorff) and contains the diagonal entries of $M$, hence their mean $0$. Take a unit $w$ with $w^*Mw=0$. The compression of $M$ to $w^\perp$ again has trace zero, so induction on $n$ finishes the proof. For the last statement start from an orthogonal family $v_1,\dots,v_k$ with $\Omega=\sum v_iv_i^*$; the new vectors are linearly independent, so none vanishes.
+\end{proof}
+
+The point of the lemma is that \emph{two} real conditions can be imposed on the members of an ensemble at no cost. Three cannot: the three Pauli expectations on a qubit never vanish simultaneously.
+
+\section{Rank at most two}
+
+Let $r\le2$. Since $\tr(\rho(\sigma-t))=0$, Lemma~\ref{lem:split} gives $\rho=\sum_{i\le r}x_ix_i^*$ with $x_i\ne0$ and $x_i^*\sigma x_i=t\|x_i\|^2$. The at most two Hermitian operators $Y_i=x_ix_i^*-t\|x_i\|^2$ satisfy $\tr(\sigma Y_i)=0$. Lemma~\ref{lem:split} gives $\sigma=\sum_{j\le s}y_jy_j^*$ with $y_j^*Y_iy_j=0$ for all $i,j$, which is \eqref{eq:unb}. \qed
+
+\section{Rank three}
+
+Let $r=3$. There are now three conditions on the $y_j$, one too many. The remedy is to split $\sigma$ into two halves in such a way that a rank-two part of $\rho$ sees each half as a pure state.
+
+\step{Step 1: one member of $\rho$.} By Lemma~\ref{lem:split}, $\rho=x_1x_1^*+x_2x_2^*+x_3x_3^*$ with $x_i^*\sigma x_i=t\|x_i\|^2$. Put $\rho'=x_1x_1^*+x_2x_2^*$ and
+\[
+ Y_1=\rho'-t\tr(\rho'),\qquad Y_2=x_3x_3^*-t\|x_3\|^2,\qquad Y=Y_1+\ii Y_2 .
+\]
+Then $\tr(\sigma Y)=0$. The vector $x_3$ is final, but $x_1,x_2$ will be changed in Step 3; this does not affect $\rho'$.
+
+\step{Step 2: two halves of $\sigma$.} Let $n=2k+2$ be the even number among $s,s+1$, and write $\sigma=\sum_{j=1}^nv_jv_j^*$, with one zero vector if $s$ is odd. The $2\times n$ matrix $(x_a^*v_j)$ has rank at most two, so after a unitary change of the $v_j$ we may assume
+\begin{equation}\label{eq:perp}
+ x_1^*v_j=x_2^*v_j=0\quad\text{for }j\ge3 .
+\end{equation}
+Now apply Lemma~\ref{lem:split} with this $Y$ separately to $\{v_1,v_2\}$ and to $\{v_3,\dots,v_n\}$. This preserves \eqref{eq:perp}. As $\sum_jv_j^*Yv_j=0$, there is a number $\eta$ with
+\[
+ v_1^*Yv_1=v_2^*Yv_2=\eta,\qquad v_j^*Yv_j=-\eta/k\quad(j\ge3).
+\]
+Each of the two halves
+\[
+ \sigma_+=v_1v_1^*+\sum_{j=3}^{k+2}v_jv_j^*,\qquad \sigma_-=v_2v_2^*+\sum_{j=k+3}^{2k+2}v_jv_j^*
+\]
+contains $k$ of the vectors $v_j$ with $j\ge3$. Hence $\sigma=\sigma_++\sigma_-$ and $\tr(\sigma_\pm Y)=0$, that is,
+\begin{equation}\label{eq:half}
+ \tr(\rho'\sigma_\pm)=t\tr(\rho')\tr(\sigma_\pm),\qquad x_3^*\sigma_\pm x_3=t\|x_3\|^2\tr(\sigma_\pm).
+\end{equation}
+
+\step{Step 3: the other two members of $\rho$.} The Hermitian operators $\sigma-t$ and $\sigma_+-t\tr(\sigma_+)$ have trace zero against $\rho'$, by Step 1 and \eqref{eq:half}. By Lemma~\ref{lem:split} we can replace $x_1,x_2$ by unitary combinations of themselves so that both expectations vanish in $x_1$ and in $x_2$. Subtracting, the same holds for $\sigma_-$:
+\begin{equation}\label{eq:both}
+ x_a^*\sigma_\pm x_a=t\|x_a\|^2\tr(\sigma_\pm)\qquad(a=1,2).
+\end{equation}
+Relation \eqref{eq:perp} is unaffected.
+
+\step{Step 4: the members of $\sigma$.} Apply Lemma~\ref{lem:split} once more, with the same $Y$, to the $k+1$ vectors making up $\sigma_+$, and likewise for $\sigma_-$. This gives $n$ vectors $y$ in all, whose operators $yy^*$ sum to $\sigma$, with $y^*Y_1y=y^*Y_2y=0$.
+
+We check \eqref{eq:unb} for a vector $y$ coming from $\sigma_+$. For $x_3$ it is the statement $y^*Y_2y=0$. Next, $y=cv_1+(\text{a combination of }v_3,\dots,v_{k+2})$ for some $c\in\C$, so by \eqref{eq:perp} and \eqref{eq:both}
+\[
+ |x_a^*y|^2=|c|^2|x_a^*v_1|^2=|c|^2\,x_a^*\sigma_+x_a=|c|^2\,t\,\|x_a\|^2\tr(\sigma_+)\qquad(a=1,2).
+\]
+Summing over $a$ and using $y^*Y_1y=0$ gives $|c|^2\,t\tr(\rho')\tr(\sigma_+)=y^*\rho'y=t\tr(\rho')\|y\|^2$. If $t>0$ then $|c|^2\tr(\sigma_+)=\|y\|^2$, and therefore $|x_a^*y|^2=t\|x_a\|^2\|y\|^2$. If $t=0$ both sides vanish. The same argument applies to $\sigma_-$. We have found $3$ and $n$ vectors, as claimed. \qed
+
+\section{Optimality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:opt} for all odd $d$]
+Let $P$ project onto the first two coordinates, let $Q=I-P$, and take
+\[
+ \rho=\sigma=\tfrac{1-\varepsilon}2P+\tfrac{\varepsilon}{d-2}Q ,\qquad t=\tfrac{(1-\varepsilon)^2}2+\tfrac{\varepsilon^2}{d-2}.
+\]
+Both ensembles have at least $d$ members. Suppose that for a sequence $\varepsilon\to0$ there are unbiased pairs with exactly $d$ members $\psi_i$ and $\phi_j$. Averaging the overlaps over the second ensemble gives $\psi_i^*\rho\psi_i=t$. This determines $\|P\psi_i\|^2=1-\varepsilon$, as long as the two eigenvalues differ. The $d$ vectors $e_i=\sqrt{p_i}\,\rho^{-1/2}\psi_i$ satisfy $\sum e_ie_i^*=I$, so they are orthonormal, and $1=\|e_i\|^2=p_i\,\psi_i^*\rho^{-1}\psi_i=p_i(2+(d-2))$. Hence $p_i=1/d$ and $\|Pe_i\|^2=2/d$. Let $a_i$ be the unit vector $\sqrt{d/2}\,Pe_i=P\psi_i/\|P\psi_i\|$. Then $\sum_ia_ia_i^*=\frac d2P$, so the Bloch vectors $\alpha_i\in\R^3$ of the $a_i$ satisfy $\sum_i\alpha_i=0$. The $\phi_j$ similarly give unit vectors $b_j$ with Bloch vectors $\beta_j$ and $\sum_j\beta_j=0$.
+
+Pass to a subsequence along which all $a_i$ and $b_j$ converge. Since $\psi_i^*\phi_j=(1-\varepsilon)a_i^*b_j+O(\varepsilon)$ and $t\to\frac12$, the limits satisfy $|a_i^*b_j|^2=\frac12$, that is, $\alpha_i\cdot\beta_j=0$ for all $i,j$. The spans of the $\alpha_i$ and of the $\beta_j$ are orthogonal subspaces of $\R^3$, so one of them is a line, say $\alpha_i=\pm\alpha$ for all $i$. As $\sum_i\alpha_i=0$, there are as many plus as minus signs, and $d$ is even. So for odd $d$ and small enough $\varepsilon$ there is no unbiased pair with $d+d$ members.
+\end{proof}
+
+\begin{proof}[The explicit example for $d=3$]
+Let $\rho=\sigma=\frac19\diag(4,4,1)$, so $t=\frac{11}{27}$, and suppose there are three $\psi_i$ and three $\phi_j$. As above, $\psi_i^*\rho\psi_i=t$ gives $\|P\psi_i\|^2=\frac89$, and the $\psi_i$ are orthogonal with respect to $\rho^{-1}$. Writing $\nu_i$ for the third coordinate, orthogonality reads $\frac94(P\psi_i)^*(P\psi_k)+9\bar\nu_i\nu_k=0$ with $|\nu_i|^2=\frac19$, so $|(P\psi_i)^*P\psi_k|=\frac49$ and the unit vectors $a_i$ have $|a_i^*a_k|^2=\frac14$ for $i\ne k$. Thus $\alpha_i\cdot\alpha_k=-\frac12$. The Gram matrix of the $\alpha_i$ is $\frac32(I-\frac13\mathbf 1\mathbf 1^T)$, and therefore $\sum_i\alpha_i\alpha_i^T=\frac32\Pi$ for the orthogonal projector $\Pi$ onto a plane in $\R^3$. Likewise $\sum_j\beta_j\beta_j^T=\frac32\Pi'$. Two planes in $\R^3$ share a line, so $\tr(\Pi\Pi')\ge1$ and
+\[
+ \sum_{i,j}(\alpha_i\cdot\beta_j)^2=\tfrac94\tr(\Pi\Pi')\ge\tfrac94 .
+\]
+On the other hand, $\psi_i^*\phi_j$ has modulus $\sqrt{11/27}$ and differs from $\frac89a_i^*b_j$ by a number of modulus $\frac19$. Hence $|a_i^*b_j|\in[0.593,0.844]$ and $\alpha_i\cdot\beta_j=2|a_i^*b_j|^2-1\in[-0.30,0.43]$, so the sum is at most $9(0.43)^2<1.67$. This is a contradiction.
+\end{proof}
+
+\section{Higher ranks}
+
+For $r\ge4$ we use the construction of [P], with two changes: only $\supp\rho$ matters for the signs, and Lemma~\ref{lem:split} takes care of the rest of $\supp\sigma$. We need two facts from [P].
+
+\textbf{Sign lemma} [P, eq.~(4)]. \emph{For a real positive definite $A$ and a real symmetric $B$ of size $r$ there are an orthonormal basis $u_1,\dots,u_r$ of\/ $\R^r$, vectors $z_1,\dots,z_N\in\R^r$ with $N\le1+\binom r2$, and weights $w_j>0$ with $\sum_jw_j=1$, such that $\sum_jw_jz_jz_j^T=A$, $z_j^TBz_j=\tr(AB)$ and $(u_k^Tz_j)^2=u_k^TAu_k$ for all $j,k$.}
+
+\textbf{Balanced pairs} [P, ``Completing the second ensemble'']. \emph{Let $\rho=\sum_{k=1}^rx_kx_k^*$ with $x_1,\dots,x_r$ linearly independent and $r\ge2$. Suppose that for every member $\phi$ of some ensemble for $\sigma$ the numbers $x_k^*\phi$ $(k\le r)$ are real up to a common phase, with $|x_k^*\phi|^2=x_k^*\sigma x_k$. Then $\rho=\sum_ib_ib_i^*$ with at most $2r-2$ nonzero vectors $b_i$ satisfying $|b_i^*\phi|^2=t\|b_i\|^2$ for every member $\phi$.}
+
+\begin{proof}[Proof of the last two rows of Theorem~\ref{thm:main}]
+\emph{Reduction.} Assume first that $\sqrt\rho\sqrt\sigma$ has rank $r$, the largest possible. In general, replace $\sigma$ by $W\sigma W^*$ for unitaries $W\to I$. The rank is $r$ for some $W$, because $r\le s$, hence for a dense set of $W$, because minors are analytic. The bounds do not depend on $W$. The limit $W\to I$ is taken as in [P]: pad with zero weights, pass to a convergent subsequence, and drop zero weights.
+
+\emph{Set-up.} Write $\sigma=FF^*$ with $F$ of size $d\times s$. Choose $X$ of size $d\times r$ with $\rho=XX^*$ such that $A=RR^*$ is real diagonal, where $R=X^*F$. Then $R$ has rank $r$ and $\tr A=\tr(\rho\sigma)=t$. Let $R^+=R^*A^{-1}$ be the pseudo-inverse, let $\mathcal N=\ker R$, of dimension $s-r$, let $P_{\mathcal N}$ be its projector, and put $\nu=\tr(FP_{\mathcal N}F^*)$. Apply the sign lemma to $A$ and $B=\re(R^{+*}F^*FR^+)$. As $A$ is real and $R^+AR^{+*}=I-P_{\mathcal N}$, we have $\tr(AB)=\tr(F(I-P_{\mathcal N})F^*)=1-\nu$. With $f_j=R^+z_j$ we obtain
+\[
+ \sum_jw_jf_jf_j^*=I-P_{\mathcal N},\qquad Rf_j=z_j,\qquad \|Ff_j\|^2=z_j^TBz_j=1-\nu .
+\]
+
+\emph{Splitting $\sigma$.} By Lemma~\ref{lem:split}, $\mathcal N$ has an orthonormal basis $g_1,\dots,g_{s-r}$ with $\|Fg_i\|^2=\nu/(s-r)$. Cut the interval $[0,s-r]$ into consecutive intervals $J_1,\dots,J_N$ of lengths $w_j(s-r)$ and let $\tau_{ji}$ be the length of $J_j\cap[i-1,i]$. At most $(s-r)+N-1$ of the numbers $\tau_{ji}$ are nonzero when $s>r$. Put
+\[
+ G_j=w_jf_jf_j^*+\sum_i\tau_{ji}g_ig_i^*,\qquad \sigma_j=FG_jF^* .
+\]
+Then $\sum_jG_j=I$, so $\sum_j\sigma_j=\sigma$. Moreover $\tr\sigma_j=w_j(1-\nu)+w_j\nu=w_j$ and $X^*\sigma_jX=RG_jR^*=w_jz_jz_j^T$. Since $\|z_j\|^2=\sum_ku_k^TAu_k=t$, this gives $\tr(\rho\sigma_j)=w_jt=t\tr\sigma_j$.
+
+\emph{Members of $\sigma$.} Lemma~\ref{lem:split} writes $\sigma_j$ as a sum of $\rank\sigma_j$ operators $yy^*$ with $y\ne0$ in the range of $\sigma_j$ and $y^*\rho y=t\|y\|^2$. Then $X^*y$ is in the range of $X^*\sigma_jX$, so $X^*y=\kappa z_j$, and $|\kappa|^2t=\|X^*y\|^2=y^*\rho y=t\|y\|^2$. As $A\neq0$ we have $t>0$, and so $|\kappa|=\|y\|$. Hence $\phi=y/\|y\|$ satisfies $X^*\phi=\kappa'z_j$ with $|\kappa'|=1$. The number of vectors is $\sum_j\rank\sigma_j\le N\le1+\binom r2$ if $s=r$. If $s>r$ it is at most
+\[
+ N+(s-r)+N-1\le s-r+1+r(r-1)=s+(r-1)^2 .
+\]
+
+\emph{Members of $\rho$.} The vectors $x_k=Xu_k$ are linearly independent with $\sum_kx_kx_k^*=\rho$, and $x_k^*\phi=\kappa'u_k^Tz_j$ is real up to the phase $\kappa'$, which does not depend on $k$. Its squared modulus is $u_k^TAu_k=x_k^*\sigma x_k$. The balanced pairs lemma gives at most $2r-2$ members for $\rho$.
+\end{proof}
+
+\section{What is not settled}
+
+For $r\ge4$ the proven bounds are probably far from optimal. We looked for full-rank examples numerically, by minimising $\sum_{i,j}\big(|x_i^*y_j|^2-t\|x_i\|^2\|y_j\|^2\big)^2$ over decompositions with prescribed numbers of members. Fifty random pairs in each dimension $3\le d\le6$ all admitted $d+d$ members. We then tried many pairs with degenerate or widely separated eigenvalues: about $1500$ for $d=3$, $3400$ for $d=5$ and $29\,000$ for $d=4$. For $d=3$ and $d=5$ some of these, among them the states of Theorem~\ref{thm:opt}, needed more than $d+d$ members, and $d+(d+1)$ always sufficed. For $d=4$ no pair needed more than $4+4$.
+
+This is evidence, not a proof. It suggests that $d+d$ members might always suffice for even $d$, and $d+(d+1)$ for odd $d$. The argument for rank three does not extend directly, because Lemma~\ref{lem:split} handles two conditions and not three. Nor does a purely topological argument in the style of [P] seem to be enough. For $d=3$ the statement with $3+3$ members is false, and for $d=4$ the mod-2 obstruction class that would force a solution with $4+4$ members vanishes (by a computer calculation in the cohomology of the flag manifold).
+
+\section*{Formal verification}
+
+The cases $r\le3$ of Theorem~\ref{thm:main} and the case $d=3$ of Theorem~\ref{thm:opt} are formalised in Lean~4 with Mathlib, in the directory \texttt{PuseyRudolph/FewStates}. The statement for all odd $d$ and the bounds for $r\ge4$ are proved only on paper; the latter use the sign lemma, which is formalised as part of [P].
+
+\end{document}
